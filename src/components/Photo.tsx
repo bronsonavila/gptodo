@@ -4,10 +4,11 @@ import styles from './Photo.module.css'
 
 interface PhotoProps {
   isReading: boolean
+  onOpen: () => void
   photo: string
 }
 
-export const Photo = ({ isReading, photo }: PhotoProps) => {
+export const Photo = ({ isReading, onOpen, photo }: PhotoProps) => {
   const image = useRef<HTMLImageElement>(null)
 
   useEffect(() => {
@@ -56,7 +57,9 @@ export const Photo = ({ isReading, photo }: PhotoProps) => {
 
   return (
     <div className={styles.photo}>
-      <img alt="Your list" data-photo-source ref={image} src={photo} />
+      <button aria-label="Show the photo larger" disabled={isReading} onClick={onOpen} type="button">
+        <img alt="Your list" data-photo-source ref={image} src={photo} />
+      </button>
     </div>
   )
 }

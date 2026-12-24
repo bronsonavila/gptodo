@@ -4,6 +4,16 @@
   position: relative;
 }
 
+.photo button {
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: flex;
+}
+
+.photo button:disabled {
+  cursor: default;
+}
+
 .photo img {
   max-height: var(--photo-height);
   max-width: 100%;

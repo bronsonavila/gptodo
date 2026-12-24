@@ -95,7 +95,7 @@ export const ListPage = ({
     <div className={styles.page} data-photo={Boolean(photo)} data-reading={isReading}>
       {photo && (
         <div className={styles.photo}>
-          <Photo isReading={isReading} photo={photo} />
+          <Photo isReading={isReading} onOpen={() => viewer.current?.showModal()} photo={photo} />
         </div>
       )}
 

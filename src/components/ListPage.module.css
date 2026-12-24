@@ -211,4 +211,12 @@
   .page .thumbnail {
     display: none;
   }
+
+  /* A small picture grows too */
+  .viewer img {
+    cursor: zoom-out;
+    height: calc(100dvh - 48px);
+    object-fit: contain;
+    width: calc(100vw - 48px);
+  }
 }
