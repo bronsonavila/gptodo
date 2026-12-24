@@ -4,52 +4,28 @@
   margin: 0 auto;
   max-width: 1120px;
   min-height: 100dvh;
-  padding: 0 20px max(20px, env(safe-area-inset-bottom));
-}
-
-.header {
-  align-items: center;
-  display: flex;
-  gap: 8px;
-  height: 72px;
-  padding: 20px 0 8px;
-}
-
-.header a {
-  color: var(--mute);
-  font-size: 15px;
-  padding: 10px 0;
-  text-decoration: none;
-}
-
-.header a:hover {
-  color: var(--ink);
-}
-
-.name {
-  flex: 1;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  padding: 64px 20px max(20px, env(safe-area-inset-bottom));
 }
 
 .main {
+  container-type: inline-size;
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: center;
   margin: 0 auto;
   max-width: 560px;
-  padding-bottom: 64px;
+  text-align: center;
   width: 100%;
 }
 
 .main h1 {
-  font-size: 28px;
+  /* Always one line: it shrinks with the width of the page */
+  font-size: min(28px, 7.6cqi);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .buttons {
@@ -64,7 +40,7 @@
   border-radius: 10px;
   display: flex;
   font-weight: 600;
-  gap: 10px;
+  gap: 8px;
   height: 52px;
   justify-content: center;
   position: relative;
@@ -111,6 +87,23 @@
   margin: 0;
 }
 
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
+.footer a {
+  color: var(--mute);
+  display: grid;
+  height: 44px;
+  place-items: center;
+  width: 44px;
+}
+
+.footer a:hover {
+  color: var(--ink);
+}
+
 /* A computer has no camera to point at a list */
 @media (hover: hover) and (pointer: fine) {
   .camera {
@@ -132,19 +125,6 @@
 }
 
 @media (min-width: 900px) {
-  .header {
-    height: 92px;
-    padding-top: 40px;
-  }
-
-  .page {
-    padding: 0 40px 40px;
-  }
-
-  .main {
-    text-align: center;
-  }
-
   .buttons {
     justify-content: center;
     margin-top: 24px;

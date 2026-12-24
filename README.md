@@ -6,7 +6,7 @@ Turns a photo of a list into a checklist.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-dark.webp">
-  <img alt="A photo of a grocery list turning into a checklist" src="./assets/demo-light.webp">
+  <img alt="A photo of a handwritten list turning into a checklist" src="./assets/demo-light.webp">
 </picture>
 
 ## What it does
