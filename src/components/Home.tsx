@@ -35,9 +35,16 @@ export const Home = ({ error, onPhoto }: HomeProps) => {
           </label>
         </div>
 
-        <p className={styles.hint} role="status">
-          {error ?? <span>Or drop or paste one here</span>}
-        </p>
+        <div role="status">
+          {error ? (
+            <p className={styles.error}>
+              <Icon name="alert" size={20} />
+              {error}
+            </p>
+          ) : (
+            <p className={styles.hint}>Or drop or paste one here</p>
+          )}
+        </div>
       </main>
 
       <footer className={styles.footer}>

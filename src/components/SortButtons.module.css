@@ -1,15 +1,35 @@
 .sorts {
+  background: var(--soft);
+  border-radius: 8px;
   display: flex;
-  gap: 22px;
+  height: 36px;
+  margin: 4px 0 12px;
+  padding: 3px;
+  width: fit-content;
 }
 
 .sorts button {
+  border-radius: 6px;
   color: var(--mute);
-  font-size: 16px;
-  height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 12px;
+  position: relative;
+}
+
+/* Easier to tap than it looks */
+.sorts button::after {
+  content: '';
+  inset: -7px 0;
+  position: absolute;
+}
+
+.sorts button:hover {
+  color: var(--ink);
 }
 
 .sorts button[aria-pressed='true'] {
+  background: var(--raised);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
   color: var(--ink);
-  font-weight: 600;
 }

@@ -57,9 +57,27 @@
 }
 
 .clear {
-  color: var(--mute);
-  font-size: 16px;
-  height: 44px;
+  background: var(--soft);
+  border-radius: 8px;
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 14px;
+  position: relative;
+  transition: transform 0.12s;
+}
+
+.clear:active {
+  transform: scale(0.98);
+}
+
+/* Easier to tap than they look */
+.clear::after,
+.error button::after {
+  content: '';
+  inset: -4px;
+  position: absolute;
 }
 
 .list {
@@ -110,19 +128,32 @@
 
 .error {
   align-items: center;
-  background: var(--soft);
+  background: var(--error-soft);
   border-radius: 8px;
+  color: var(--error);
   display: flex;
-  gap: 16px;
-  justify-content: space-between;
+  font-size: 15px;
+  gap: 10px;
   margin-bottom: 12px;
-  padding: 8px 18px;
+  padding: 8px 8px 8px 16px;
+}
+
+.error p {
+  flex: 1;
+}
+
+.error svg {
+  flex: none;
 }
 
 .error button {
+  border: 1px solid;
+  border-radius: 8px;
   flex: none;
   font-weight: 600;
-  min-height: 44px;
+  height: 36px;
+  padding: 0 12px;
+  position: relative;
 }
 
 .viewer {

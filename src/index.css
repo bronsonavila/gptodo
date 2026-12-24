@@ -1,10 +1,13 @@
 /* Ink on paper. The light page is not pure white and the dark page is not black, because both are hard on the eyes. */
 :root {
   --background: #eeeeee;
+  --error: #b3261e;
+  --error-soft: #f6dcd9;
   --ink: #1c1c1c;
   --line: #d4d4d4;
   --mute: #5c5c5c;
   --on-ink: #f4f4f4;
+  --raised: #fafafa;
   --soft: #e0e0e0;
   --stroke: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
@@ -13,10 +16,13 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #303033;
+    --error: #ffa49b;
+    --error-soft: #4d3232;
     --ink: #ededed;
     --line: #4a4a4e;
     --mute: #b6b6ba;
     --on-ink: #262628;
+    --raised: #59595e;
     --soft: #3d3d41;
     color-scheme: dark;
   }

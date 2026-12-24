@@ -120,6 +120,7 @@ export const ListPage = ({
 
         {error && (
           <div className={styles.error} role="alert">
+            <Icon name="alert" size={20} />
             <p>{error}</p>
             {isEmptyPhoto ? (
               <button onClick={onClear} type="button">

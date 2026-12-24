@@ -56,6 +56,12 @@
   background: var(--soft);
 }
 
+/* In line with the capital letter next to it */
+.camera svg {
+  position: relative;
+  top: -1px;
+}
+
 .primary:active,
 .secondary:active {
   transform: scale(0.98);
@@ -69,22 +75,29 @@
   position: absolute;
 }
 
+.error {
+  align-items: center;
+  background: var(--error-soft);
+  border-radius: 8px;
+  color: var(--error);
+  display: flex;
+  font-size: 15px;
+  gap: 10px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  text-align: left;
+  width: fit-content;
+}
+
+.error svg {
+  flex: none;
+}
+
 .hint {
   color: var(--mute);
+  display: none;
   font-size: 15px;
   margin-top: 14px;
-}
-
-.hint span {
-  display: none;
-}
-
-.hint:not(:has(span)) {
-  color: var(--ink);
-}
-
-.hint:has(span) {
-  margin: 0;
 }
 
 .footer {
@@ -115,12 +128,8 @@
     color: var(--on-ink);
   }
 
-  .hint:has(span) {
-    margin-top: 14px;
-  }
-
-  .hint span {
-    display: inline;
+  .hint {
+    display: block;
   }
 }
 

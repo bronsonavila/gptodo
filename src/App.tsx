@@ -1,5 +1,6 @@
 import type { Item, List } from './types'
 import { cutInk, Ink, loadPhoto } from './utils/cutInk'
+import { getErrorMessage, getFileMessage } from './utils/errors'
 import { glide } from './utils/glide'
 import { Home } from './components/Home'
 import { getChildren, getItemsWithDone, removeItem, toggleItem } from './utils/items'
@@ -68,8 +69,8 @@ export const App = () => {
       }
 
       if (result.items.length === 0) message = 'There is no list in this photo.'
-    } catch {
-      message = navigator.onLine ? 'This photo could not be read.' : 'You are offline. Your photo is still here.'
+    } catch (error) {
+      message = getErrorMessage(error)
     }
 
     if (signal.aborted) return
@@ -90,7 +91,7 @@ export const App = () => {
 
         morph(() => read(prepared))
       } catch {
-        setError('This file is not a picture. Try a photo of a list.')
+        setError(getFileMessage(file))
       }
     },
     [read]
