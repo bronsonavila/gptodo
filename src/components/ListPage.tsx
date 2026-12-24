@@ -1,7 +1,7 @@
 import type { List, Sort } from '../types'
 import { getItemsWithDone } from '../utils/items'
 import { getSections, getSorts, Section } from '../utils/groups'
-import { FormEvent, useRef } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { Photo } from './Photo'
 import { Row } from './Row'
@@ -40,6 +40,7 @@ export const ListPage = ({
   onToggle,
   photo
 }: ListPageProps) => {
+  const [isScrolled, setIsScrolled] = useState(false)
   const viewer = useRef<HTMLDialogElement>(null)
   const { items } = list
   const sorts = getSorts(list)
@@ -49,6 +50,15 @@ export const ListPage = ({
   const sections = getSections(list, sort)
   const done = sections.find(section => section.isDone)
   const open = sections.filter(section => !section.isDone)
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 0)
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const renderSection = ({ isDone, items: rows, name }: Section) => (
     <section className={styles.section} key={isDone ? 'done' : (name ?? 'rest')}>
@@ -100,7 +110,7 @@ export const ListPage = ({
       )}
 
       <div className={styles.list}>
-        <header className={styles.header}>
+        <header className={styles.header} data-scrolled={isScrolled && !isReading}>
           {photo && !isReading && (
             <button
               aria-label="Show the photo"

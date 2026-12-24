@@ -32,6 +32,25 @@
   z-index: 1;
 }
 
+/* On a phone, a line from edge to edge separates the header from what scrolls below it */
+@media (max-width: 899px) {
+  .header::after {
+    background: var(--line);
+    bottom: 0;
+    content: '';
+    height: 1px;
+    left: -20px;
+    opacity: 0;
+    position: absolute;
+    right: -20px;
+    transition: opacity 0.2s;
+  }
+
+  .header[data-scrolled='true']::after {
+    opacity: 1;
+  }
+}
+
 .header h1 {
   flex: 1;
   font-size: 26px;
