@@ -2,6 +2,8 @@ import type { Box } from '../types'
 
 export interface Ink extends Box {
   color: string
+  // The paper below the writing
+  cover: HTMLCanvasElement
   // A picture in which only the writing is not transparent
   mask: string
 }
@@ -12,9 +14,58 @@ const MARGIN_Y = 3
 // Less contrast than this is not writing
 const MIN_CONTRAST = 22
 const SOLID = 60
+// How far the soft edge of the writing reaches
+const REACH = 2
 
 const getMiddle = (values: number[], part: number) =>
   values.sort((a, b) => a - b)[Math.floor(part * (values.length - 1))]
+
+// Paints paper over the writing, so that it leaves the photo when it lifts off
+const createCover = (data: Uint8ClampedArray, alpha: Uint8ClampedArray, width: number, height: number, pieces: number) => {
+  const canvas = document.createElement('canvas')
+  const cover = new ImageData(width, height)
+  const getPiece = (x: number) => Math.floor((x * pieces) / width)
+  const isNearInk = (index: number) => {
+    const x = index % width
+
+    for (let down = -REACH; down <= REACH; down++) {
+      for (let right = Math.max(-REACH, -x); right <= Math.min(REACH, width - 1 - x); right++) {
+        if (alpha[index + down * width + right] > 0) return true
+      }
+    }
+
+    return false
+  }
+  const near = Uint8Array.from(alpha, (_, index) => Number(isNearInk(index)))
+  // Red, green, blue and the number of pixels, for each piece of the width
+  const sums = Array.from({ length: pieces }, () => [0, 0, 0, 0])
+
+  near.forEach((isNear, index) => {
+    if (isNear) return
+
+    const sum = sums[getPiece(index % width)]
+
+    for (let channel = 0; channel < 3; channel++) sum[channel] += data[index * 4 + channel]
+
+    sum[3]++
+  })
+
+  near.forEach((isNear, index) => {
+    const sum = sums[getPiece(index % width)]
+
+    if (!isNear || !sum[3]) return
+
+    for (let channel = 0; channel < 3; channel++) cover.data[index * 4 + channel] = sum[channel] / sum[3]
+
+    cover.data[index * 4 + 3] = 255
+  })
+
+  canvas.height = height
+  canvas.width = width
+  canvas.getContext('2d')?.putImageData(cover, 0, 0)
+
+  return canvas
+}
 
 // The contrast that best separates two groups of pixels (Otsu's method)
 const getThreshold = (contrasts: Float32Array) => {
@@ -175,6 +226,7 @@ export const cutInk = (photo: CanvasRenderingContext2D, box: Box): Ink | undefin
 
   return {
     color: `rgb(${color.map(value => Math.round(value / total)).join(' ')})`,
+    cover: createCover(data, alpha, width, height, pieces),
     height: (height / photoHeight) * 100,
     left: (left / photoWidth) * 100,
     mask: canvas.toDataURL(),

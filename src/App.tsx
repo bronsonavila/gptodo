@@ -43,11 +43,13 @@ export const App = () => {
     const inks = new Map<string, Ink>()
     const result: List = { groups: [], items: [], sort: 'group' }
     let message: string | null = null
+    let pixels: CanvasRenderingContext2D | null = null
     let parent: string | undefined
 
     try {
       const onGroups = (groups: string[], hasHeadings: boolean) => Object.assign(result, { groups, hasHeadings })
-      const pixels = await loadPhoto(source)
+
+      pixels = await loadPhoto(source)
 
       for await (const { isNested, ...newItem } of readPhoto(source, { onGroups, signal })) {
         if (signal.aborted) return
@@ -73,7 +75,7 @@ export const App = () => {
     if (signal.aborted) return
 
     savePhoto(source)
-    liftOff(result.items, inks, () => {
+    liftOff(result.items, inks, pixels, () => {
       setError(message)
       setIsEmptyPhoto(message === 'There is no list in this photo.')
       setIsReading(false)

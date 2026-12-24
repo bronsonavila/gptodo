@@ -1,5 +1,6 @@
 import type { Item } from '../types'
-import { FocusEvent, FormEvent, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { FocusEvent, FormEvent, useEffect, useRef, useState } from 'react'
 import { Handwriting } from './Handwriting'
 import { Icon } from './Icon'
 import styles from './Row.module.css'
@@ -15,6 +16,8 @@ interface RowProps {
 export const Row = ({ item, onRemove, onRename, onToggle, photo }: RowProps) => {
   const [isEditing, setIsEditing] = useState(false)
   const [text, setText] = useState('')
+  const form = useRef<HTMLFormElement>(null)
+  const isPressing = useRef(false)
 
   const save = () => {
     setIsEditing(false)
@@ -24,7 +27,7 @@ export const Row = ({ item, onRemove, onRename, onToggle, photo }: RowProps) => 
   }
 
   const handleBlur = (event: FocusEvent) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) save()
+    if (!isPressing.current && !event.currentTarget.contains(event.relatedTarget)) save()
   }
 
   const handleSubmit = (event: FormEvent) => {
@@ -32,10 +35,32 @@ export const Row = ({ item, onRemove, onRename, onToggle, photo }: RowProps) => 
     save()
   }
 
+  // A press outside takes the focus away. If that closed the edit, the rows would move and the click would miss. So the
+  // edit closes when the click arrives, just before what was clicked responds.
+  useEffect(() => {
+    if (!isEditing) return
+
+    const handleClick = (event: MouseEvent) => {
+      if (!form.current?.contains(event.target as Node)) flushSync(save)
+    }
+    const handlePress = () => {
+      isPressing.current = true
+      setTimeout(() => (isPressing.current = false))
+    }
+
+    document.addEventListener('click', handleClick, { capture: true })
+    document.addEventListener('mousedown', handlePress, { capture: true })
+
+    return () => {
+      document.removeEventListener('click', handleClick, { capture: true })
+      document.removeEventListener('mousedown', handlePress, { capture: true })
+    }
+  })
+
   if (isEditing) {
     return (
       <li className={styles.edit} data-glide={item.id} data-nested={Boolean(item.parent)}>
-        <form onBlur={handleBlur} onSubmit={handleSubmit}>
+        <form onBlur={handleBlur} onSubmit={handleSubmit} ref={form}>
           {item.box && photo && <Handwriting box={item.box} photo={photo} />}
 
           <input
