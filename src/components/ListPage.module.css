@@ -1,0 +1,214 @@
+.page {
+  margin: 0 auto;
+  max-width: 560px;
+  min-height: 100dvh;
+  padding: 0 20px max(96px, env(safe-area-inset-bottom));
+}
+
+/* On a phone, the photo becomes the small picture next to the title when everything is read */
+.photo {
+  --photo-height: 42dvh;
+  padding-top: 20px;
+}
+
+.photo > div {
+  view-transition-name: photo;
+}
+
+.page[data-reading='false'] .photo {
+  display: none;
+}
+
+.header {
+  align-items: center;
+  background: var(--background);
+  display: flex;
+  gap: 8px;
+  height: 72px;
+  padding: 20px 0 8px;
+  position: sticky;
+  top: 0;
+  view-transition-name: header;
+  z-index: 1;
+}
+
+.header h1 {
+  flex: 1;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.thumbnail {
+  border-radius: 6px;
+  flex: none;
+  height: 44px;
+  margin-right: 4px;
+  overflow: hidden;
+  view-transition-name: photo;
+  width: 44px;
+}
+
+.thumbnail img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.clear {
+  color: var(--mute);
+  font-size: 16px;
+  height: 44px;
+}
+
+.list {
+  /* Otherwise the browser scrolls along with an item that moves */
+  overflow-anchor: none;
+}
+
+.section + .section:not(:has(h2)) {
+  margin-top: 22px;
+}
+
+.list h2 {
+  color: var(--mute);
+  font-size: 15px;
+  font-weight: 550;
+  padding: 22px 0 4px;
+}
+
+.list section:first-of-type h2 {
+  padding-top: 6px;
+}
+
+.add {
+  align-items: center;
+  color: var(--mute);
+  display: flex;
+  gap: 18px;
+  padding-left: 2px;
+}
+
+.add input {
+  color: var(--ink);
+  flex: 1;
+  font-size: 19px;
+  height: 60px;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+
+.add input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.add:focus-within {
+  color: var(--ink);
+}
+
+.error {
+  align-items: center;
+  background: var(--soft);
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 8px 18px;
+}
+
+.error button {
+  flex: none;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.viewer {
+  background: none;
+  border: 0;
+  height: 100dvh;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  width: 100vw;
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.viewer,
+.viewer::backdrop {
+  opacity: 0;
+  transition: display 0.18s allow-discrete, opacity 0.18s, overlay 0.18s allow-discrete;
+}
+
+.viewer::backdrop {
+  background: #000000e6;
+}
+
+.viewer[open],
+.viewer[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .viewer[open],
+  .viewer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.viewer img {
+  max-height: 100dvh;
+  max-width: 100vw;
+}
+
+.viewer button {
+  background: #000000a0;
+  border-radius: 50%;
+  color: #ffffff;
+  display: grid;
+  height: 48px;
+  place-items: center;
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  width: 48px;
+}
+
+/* With enough space, the photo stays next to the list */
+@media (min-width: 900px) {
+  .page[data-photo='true'] {
+    display: grid;
+    gap: clamp(48px, 7vw, 96px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    max-width: 1120px;
+    padding: 0 40px 96px;
+  }
+
+  .page .photo,
+  .page[data-reading='false'] .photo {
+    --photo-height: calc(100dvh - 96px);
+    align-self: start;
+    display: block;
+    padding-top: 48px;
+    position: sticky;
+    top: 0;
+  }
+
+  /* When you scroll, the header moves up to its usual distance from the top */
+  .page[data-photo='true'] .header {
+    height: 92px;
+    padding-top: 40px;
+    top: -20px;
+  }
+
+  .page .thumbnail {
+    display: none;
+  }
+}

@@ -1,0 +1,107 @@
+/* Ink on paper. The light page is not pure white and the dark page is not black, because both are hard on the eyes. */
+:root {
+  --background: #eeeeee;
+  --ink: #1c1c1c;
+  --line: #d4d4d4;
+  --mute: #5c5c5c;
+  --on-ink: #f4f4f4;
+  --soft: #e0e0e0;
+  --stroke: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #303033;
+    --ink: #ededed;
+    --line: #4a4a4e;
+    --mute: #b6b6ba;
+    --on-ink: #262628;
+    --soft: #3d3d41;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--background);
+  color: var(--ink);
+  font: 400 17px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+button,
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+img {
+  display: block;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible,
+label:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Taps still work while something moves */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--stroke);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease;
+}
+
+/* The small and the large photo have different shapes */
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "background_color": "#eeeeee",
+  "display": "standalone",
+  "icons": [
+    { "sizes": "512x512", "src": "/icon.png", "type": "image/png" }
+  ],
+  "name": "GPToDo",
+  "short_name": "GPToDo",
+  "start_url": "/",
+  "theme_color": "#eeeeee"
+}

@@ -1,0 +1,10 @@
+.crop {
+  border-radius: 6px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.crop img {
+  max-width: none;
+  transform-origin: 0 0;
+}

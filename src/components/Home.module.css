@@ -1,0 +1,157 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 1120px;
+  min-height: 100dvh;
+  padding: 0 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  height: 72px;
+  padding: 20px 0 8px;
+}
+
+.header a {
+  color: var(--mute);
+  font-size: 15px;
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.header a:hover {
+  color: var(--ink);
+}
+
+.name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 560px;
+  padding-bottom: 64px;
+  width: 100%;
+}
+
+.main h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.buttons {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primary,
+.secondary {
+  align-items: center;
+  border-radius: 10px;
+  display: flex;
+  font-weight: 600;
+  gap: 10px;
+  height: 52px;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.12s;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.secondary {
+  background: var(--soft);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.98);
+}
+
+/* The label opens the file picker. Without a pointer on the input, the browser does not show “No file chosen”. */
+.buttons input {
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hint {
+  color: var(--mute);
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+.hint span {
+  display: none;
+}
+
+.hint:not(:has(span)) {
+  color: var(--ink);
+}
+
+.hint:has(span) {
+  margin: 0;
+}
+
+/* A computer has no camera to point at a list */
+@media (hover: hover) and (pointer: fine) {
+  .camera {
+    display: none;
+  }
+
+  .secondary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .hint:has(span) {
+    margin-top: 14px;
+  }
+
+  .hint span {
+    display: inline;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    height: 92px;
+    padding-top: 40px;
+  }
+
+  .page {
+    padding: 0 40px 40px;
+  }
+
+  .main {
+    text-align: center;
+  }
+
+  .buttons {
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .primary,
+  .secondary {
+    padding: 0 28px;
+  }
+}

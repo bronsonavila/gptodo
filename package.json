@@ -2,7 +2,7 @@
   "name": "gptodo",
   "version": "1.0.0",
   "private": true,
-  "description": " GPToDo uses AI to convert photos of handwritten or typed to-do lists into interactive checklists.",
+  "description": "Turn a photo of a handwritten list into a checklist.",
   "author": "Bronson Avila",
   "type": "module",
   "scripts": {
@@ -12,11 +12,6 @@
     "deploy:function": "supabase functions deploy process-image"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^7.0.2",
-    "@mui/material": "^7.0.2",
-    "framer-motion": "^12.7.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

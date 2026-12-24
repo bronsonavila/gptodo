@@ -1,29 +1,22 @@
 # GPToDo
 
-GPToDo uses AI to convert photos of handwritten or typed to-do lists into interactive checklists.
+Turns a photo of a list into a checklist.
 
-![Demo of  GPToDo](./assets/demo.gif)
+**[gptodo.app](https://gptodo.app)**
 
-[Live Site](https://gptodo.app)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-dark.webp">
+  <img alt="A photo of a grocery list turning into a checklist" src="./assets/demo-light.webp">
+</picture>
 
-> 💡 Each conversion costs some fraction of a cent – please be gentle.
+## What it does
 
----
+- Reads handwritten and typed lists, including headings and sub-items.
+- Groups longer lists by category, or keeps them in the original order.
+- Checks off items that are already crossed out.
+- Moves checked items to the bottom.
+- Saves the checklist in your browser.
 
-### The Problem
+## How it works
 
-I have a dry erase board on my refrigerator where I write down groceries to buy. When I go shopping, I take a photo of the board, but I can't mark items off in the photo. This makes it hard to track what I've already picked up.
-
-### The Solution
-
-GPToDo converts my shopping list photo into a checklist. I take a picture of my whiteboard, upload it, and check off items as I shop. Easy.
-
----
-
-### Technical Overview
-
-- Frontend: React with TypeScript
-- Build System: Rsbuild
-- Backend: Supabase Edge Functions
-- AI Integration: Google Gemini
-- Deployment: Netlify
+It's a React and TypeScript app built with Rsbuild and hosted on Netlify. A Supabase Edge Function sends your photo to Google Gemini, which reads the list.

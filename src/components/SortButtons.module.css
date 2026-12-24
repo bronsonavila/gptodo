@@ -1,0 +1,15 @@
+.sorts {
+  display: flex;
+  gap: 22px;
+}
+
+.sorts button {
+  color: var(--mute);
+  font-size: 16px;
+  height: 44px;
+}
+
+.sorts button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}

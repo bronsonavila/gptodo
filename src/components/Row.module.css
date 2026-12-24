@@ -1,0 +1,149 @@
+.row {
+  position: relative;
+}
+
+/* The box is below the words of the item above */
+.row[data-nested='true'],
+.edit[data-nested='true'] {
+  margin-left: 42px;
+}
+
+.item {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+/* Not transparent, so that rows can move past each other. It takes no taps, so that a tap goes to the place of a row and
+   not to one that is still moving. */
+.content {
+  align-items: center;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  font-size: 19px;
+  gap: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  min-height: 61px;
+  padding: 12px 44px 12px 0;
+  pointer-events: none;
+  position: relative;
+}
+
+.box {
+  border: 1.75px solid var(--mute);
+  border-radius: 5px;
+  color: var(--on-ink);
+  display: grid;
+  flex: none;
+  height: 26px;
+  place-items: center;
+  transition: transform 0.12s var(--stroke);
+  width: 26px;
+}
+
+/* Answers the finger before it is lifted */
+.item:active .box {
+  border-color: var(--ink);
+  transform: scale(0.9);
+}
+
+.box path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  stroke-width: 2.5;
+  transition: stroke-dashoffset 0.08s var(--stroke);
+}
+
+/* A line through the words, drawn from left to right. It also works when the words need two lines. */
+.text {
+  background: linear-gradient(currentColor, currentColor) 0 56% / 0 1.75px no-repeat;
+  overflow-wrap: anywhere;
+  transition: background-size 0.12s var(--stroke);
+}
+
+.row[data-done='true'] .box {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.row[data-done='true'] .box path {
+  stroke-dashoffset: 0;
+}
+
+.row[data-done='true'] .text {
+  background-size: 100% 1.75px;
+  color: var(--mute);
+}
+
+.pencil {
+  bottom: 0;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -12px;
+  top: 0;
+  width: 44px;
+}
+
+.pencil span {
+  display: grid;
+  pointer-events: none;
+  position: relative;
+}
+
+.edit {
+  animation: open 0.16s ease;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.edit input {
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 19px;
+  height: 48px;
+  letter-spacing: -0.01em;
+  outline: none;
+  width: 100%;
+}
+
+.edit form > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.edit button {
+  font-size: 16px;
+  font-weight: 550;
+  height: 44px;
+}
+
+.edit button[type='button'] {
+  color: var(--mute);
+}
+
+@media (hover: hover) {
+  .pencil {
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+
+  .row:hover .pencil,
+  .pencil:focus-visible {
+    opacity: 1;
+  }
+
+  .item:hover .box {
+    border-color: var(--ink);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}

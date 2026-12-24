@@ -1,0 +1,40 @@
+.message {
+  align-items: center;
+  background: var(--ink);
+  border-radius: 10px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  color: var(--on-ink);
+  display: flex;
+  font-size: 16px;
+  gap: 20px;
+  left: 50%;
+  max-width: calc(100vw - 40px);
+  opacity: 0;
+  padding: 4px 8px 4px 18px;
+  pointer-events: none;
+  position: fixed;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.18s, transform 0.18s var(--stroke), visibility 0.18s;
+  visibility: hidden;
+  width: max-content;
+  z-index: 2;
+}
+
+.message[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+.message span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message button {
+  font-weight: 650;
+  height: 44px;
+  padding: 0 10px;
+}

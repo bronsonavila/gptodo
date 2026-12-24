@@ -7,11 +7,18 @@ export default defineConfig({
 
     meta: {
       author: 'Bronson Avila',
-      description: ' GPToDo uses AI to convert photos of handwritten or typed to-do lists into interactive checklists.',
-      keywords: 'ai, checklist, gemini, image recognition, list, todo, vision'
+      description: 'Turn a photo of a handwritten list into a checklist.',
+      keywords: 'ai, checklist, gemini, image recognition, list, todo, vision',
+      'og:description': { content: 'Turn a photo of a handwritten list into a checklist.', property: 'og:description' },
+      'og:image': { content: 'https://gptodo.app/preview.png', property: 'og:image' },
+      'og:title': { content: 'GPToDo', property: 'og:title' },
+      'twitter:card': 'summary_large_image',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover'
     },
 
     tags: [
+      { tag: 'link', attrs: { href: '/icon.png', rel: 'apple-touch-icon' } },
+      { tag: 'link', attrs: { href: '/manifest.webmanifest', rel: 'manifest' } },
       {
         tag: 'script',
         attrs: {
@@ -30,8 +37,21 @@ gtag('config', '${process.env.PUBLIC_GOOGLE_ANALYTICS_ID}');
       }
     ],
 
-    title: ' GPToDo'
+    title: 'GPToDo'
   },
 
-  plugins: [pluginReact()]
+  plugins: [pluginReact()],
+
+  server: {
+    // Compression would hold back the answer until it is complete
+    compress: false,
+
+    proxy: {
+      '/functions': {
+        changeOrigin: true,
+        headers: { origin: 'http://localhost:3000' },
+        target: `https://${process.env.PUBLIC_SUPABASE_PROJECT_ID}.supabase.co`
+      }
+    }
+  }
 })
