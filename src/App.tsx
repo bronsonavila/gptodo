@@ -2,7 +2,7 @@ import type { Item, List } from './types'
 import { cutInk, Ink, loadPhoto } from './utils/cutInk'
 import { glide } from './utils/glide'
 import { Home } from './components/Home'
-import { getChildren, removeItem, toggleItem } from './utils/items'
+import { getChildren, getItemsWithDone, removeItem, toggleItem } from './utils/items'
 import { ListPage } from './components/ListPage'
 import { liftOff } from './utils/liftOff'
 import { loadSaved, saveList, savePhoto } from './utils/storage'
@@ -191,7 +191,7 @@ export const App = () => {
     }
   }, [list, openPhoto])
 
-  useWakeLock(Boolean(list?.items.some(item => !item.isDone)))
+  useWakeLock(getItemsWithDone(list?.items ?? []).some(item => !item.isDone))
 
   if (!isLoaded) return null
 
